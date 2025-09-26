@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - ramya_ganesan_</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background: #FFFFFF 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .mobile-container {
+        width: 375px;
+        height: 812px;
+        background-color: #FFFFFF;
+        border-radius: 25px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+        border: 2px solid rgba(235, 237, 240, 0.5);
+    }
+
+    /* Status Bar */
+    .status-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 20px;
+        background-color: #fff;
+        color: #000;
+        font-size: 12px;
+    }
+
+    .frame-number {
+        color: #000;
+    }
+
+    .status-icon {
+        color: #00ff41;
+        font-size: 14px;
+    }
+
+    /* Header */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 20px;
+        border-bottom: 0.5px solid #333;
+        background-color: #fff;
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .lock-icon {
+        color: #000;
+        font-size: 16px;
+    }
+
+    .username {
+        color: #000;
+        font-weight: 600;
+        font-size: 18px;
+    }
+
+    .header-right {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .header-right i {
+        color: #000;
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    /* Profile Section */
+    .profile-section {
+        padding: 20px;
+        background-color: #fff;
+        border-bottom: none;
+    }
+
+    .profile-info {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        margin-bottom: 16px;
+    }
+
+    .profile-pic-container {
+        position: relative;
+    }
+
+    .profile-pic {
+        width: 86px;
+        height: 86px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid #333;
+    }
+
+    .profile-pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .add-story-btn {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 26px;
+        height: 26px;
+        background-color: #0095f6;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid #fff;
+        cursor: pointer;
+    }
+
+    .add-story-btn i {
+        color: #000;
+        font-size: 12px;
+    }
+
+    .profile-details {
+        flex: 1;
+        padding-top: 4px;
+    }
+
+    .profile-name {
+        color: #000;
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+
+    .stats-row {
+        display: flex;
+        gap: 24px;
+        margin-top: 2px;
+    }
+
+    .stat-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .stat-number {
+        color: #000;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .stat-label {
+        color: #8e8e8e;
+        font-size: 14px;
+        font-weight: 400;
+    }
+
+    /* Bio Section */
+    .bio-section {
+        margin-bottom: 20px;
+    }
+
+    .bio-text {
+        color: #000;
+        font-size: 14px;
+        font-style: italic;
+        line-height: 1.4;
+        font-family: Georgia, serif;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 24px;
+    }
+
+    .edit-btn, .share-btn {
+        flex: 1;
+        padding: 7px 16px;
+        background-color: #363636;
+        color: #000;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    .edit-btn:hover, .share-btn:hover {
+        background-color: #404040;
+    }
+
+    .bookmark-btn {
+        padding: 7px 12px;
+        background-color: #363636;
+        color: #000;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    .bookmark-btn:hover {
+        background-color: #404040;
+    }
+
+    .bookmark-btn i {
+        font-size: 14px;
+    }
+
+    /* New Post Section */
+    .new-post-section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 28px;
+    }
+
+    .new-post-btn {
+        width: 64px;
+        height: 64px;
+        border: 2px dashed #8e8e8e;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        margin-bottom: 8px;
+        transition: border-color 0.2s;
+    }
+
+    .new-post-btn:hover {
+        border-color: #000;
+    }
+
+    .new-post-btn i {
+        color: #8e8e8e;
+        font-size: 20px;
+    }
+
+    .new-text {
+        color: #8e8e8e;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    /* Content Navigation */
+    .content-nav {
+        display: flex;
+        justify-content: center;
+        border-bottom: 0.5px solid #333;
+        margin-bottom: 0;
+    }
+
+    .nav-tab {
+        flex: 1;
+        padding: 14px 0;
+        display: flex;
+        justify-content: center;
+        cursor: pointer;
+        border-bottom: 1px solid transparent;
+        transition: all 0.2s;
+    }
+
+    .nav-tab i {
+        color: #8e8e8e;
+        font-size: 18px;
+    }
+
+    .nav-tab.active {
+        border-bottom-color: #000;
+    }
+
+    .nav-tab.active i {
+        color: #000;
+    }
+
+    /* Posts Grid */
+    .posts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+        background-color: #333;
+    }
+
+    .post-item {
+        aspect-ratio: 1;
+        background-color: #fff;
+        overflow: hidden;
+    }
+
+    .post-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.2s;
+    }
+
+    .post-item:hover img {
+        transform: scale(1.05);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        background-color: #fff0;
+        border-top: 0.5px solid #333;
+        padding: 12px 0;
+        border-bottom-left-radius: 25px;
+        border-bottom-right-radius: 25px;
+    }
+
+    .nav-item {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .nav-item i {
+        color: #000;
+        font-size: 22px;
+    }
+
+    .nav-item.active i {
+        color: #000;
+    }
+
+    .profile-nav-pic {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        overflow: hidden;
+    }
+
+    .profile-nav-pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 414px) {
+        body {
+            padding: 10px;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 375px;
+            height: 100vh;
+            border-radius: 0;
+        }
+    }
+
+    /* Hover Effects */
+    .nav-item:hover i {
+        color: #000;
+        transform: scale(1.1);
+    }
+
+    .header-right i:hover {
+        color: #0095f6;
+        transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-container">
+      <!-- Status Bar -->
+      <div class="status-bar">
+          <span class="frame-number"></span>
+          <div class="status-icons"></div>
+      </div>
+
+      <!-- Header -->
+      <header class="header">
+          <div class="header-left">
+              <i class="fas fa-lock lock-icon"></i>
+              <span class="username">ramya_ganesan_</span>
+          </div>
+          <div class="header-right">
+              <i class="fas fa-plus-square plus-icon"></i>
+              <i class="fas fa-bars menu-icon"></i>
+          </div>
+      </header>
+
+      <!-- Profile Section -->
+      <div class="profile-section">
+          <!-- Profile Info -->
+          <div class="profile-info">
+              <div class="profile-pic-container">
+                  <div class="profile-pic">
+                      <img src="profile.jpg.jpeg" alt="Profile Picture">
+                  </div>
+                  <div class="add-story-btn">
+                      <i class="fas fa-plus"></i>
+                  </div>
+              </div>
+
+              <div class="profile-details">
+                  <h2 class="profile-name">Ramya Ganesan</h2>
+                  <div class="stats-row">
+                      <div class="stat-item">
+                          <span class="stat-number">3</span>
+                          <span class="stat-label">Posts</span>
+                      </div>
+                      <div class="stat-item">
+                          <span class="stat-number">146</span>
+                          <span class="stat-label">Followers</span>
+                      </div>
+                      <div class="stat-item">
+                          <span class="stat-number">120</span>
+                          <span class="stat-label">Following</span>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- Bio -->
+          <div class="bio-section">
+              <p class="bio-text">@ramya_ganesan</p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+              <button class="edit-btn">Edit profile</button>
+              <button class="share-btn">Share profile</button>
+              <button class="bookmark-btn">
+                  <i class="fas fa-bookmark"></i>
+              </button>
+          </div>
+
+          <!-- New Post Button -->
+          <div class="new-post-section">
+              <div class="new-post-btn">
+                  <i class="fas fa-plus"></i>
+              </div>
+              <span class="new-text">New</span>
+          </div>
+
+          <!-- Content Navigation -->
+          <div class="content-nav">
+              <div class="nav-tab active">
+                  <i class="fas fa-th"></i>
+              </div>
+              <div class="nav-tab">
+                  <i class="fas fa-play"></i>
+              </div>
+              <div class="nav-tab">
+                  <i class="fas fa-user-tag"></i>
+              </div>
+          </div>
+      </div>
+
+      <!-- Posts Grid -->
+      <div class="posts-grid">
+          <div class="post-item">
+              <img src="pic 1.jpeg" alt="Post 1">
+          </div>
+          <div class="post-item">
+              <img src="pic 2.jpeg" alt="Post 2">
+          </div>
+          <div class="post-item">
+              <img src="pic 3.jpeg" alt="Post 3">
+          </div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+          <div class="nav-item active">
+              <i class="fas fa-home"></i>
+          </div>
+          <div class="nav-item">
+              <i class="fas fa-search"></i>
+          </div>
+          <div class="nav-item">
+              <i class="fas fa-plus-square"></i>
+          </div>
+          <div class="nav-item">
+              <i class="fas fa-calendar-alt"></i>
+          </div>
+          <div class="nav-item">
+              <div class="profile-nav-pic">
+                  <img src="profile.jpg.jpeg" alt="Profile">
+              </div>
+          </div>
+      </nav>
+  </div>
+</body>
+</html>
